@@ -1,16 +1,57 @@
 
 <!DOCTYPE html>
 <html>
-<head><meta name="viewport" content="width=device-width, initial-scale=1"><title>AENA</title></head>
-<body style="background:#1a1a2e;color:white;font-family:sans-serif;text-align:center;padding:20px">
-<h1>👧🏻 AENA AI</h1>
-<p>Sat Sri Akal Veer! Main AENA haan.</p>
-<button onclick="alert('Kaam kar gaya!')" style="padding:15px 25px;border-radius:20px;background:#ff6ec4;color:white;border:none;font-size:18px">TEST DABAO</button>
-<div id="chat" style="background:white;color:black;padding:12px;border-radius:12px;margin-top:15px;text-align:left"></div>
-<input id="inp" placeholder="Kujh likho..." style="padding:12px;border-radius:20px;border:none;width:70%;margin-top:10px">
-<button onclick="send()" style="padding:12px 18px;border-radius:20px;background:#ff6ec4;color:white;border:none">Send</button>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AENA AI - ChatGPT Wangu</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);min-height:100vh;color:white;display:flex;flex-direction:column}
+header{padding:16px;text-align:center}
+.avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#ff6ec4,#7873f5,#4ade80);display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto;border:3px solid white}
+.logo{font-size:32px;font-weight:900;background:linear-gradient(90deg,#ff6ec4,#7873f5,#4ade80);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{opacity:.7;font-size:13px}
+.chat{flex:1;max-width:750px;width:92%;margin:10px auto;background:rgba(255,255,255,.08);border-radius:20px;padding:15px;overflow-y:auto;height:55vh}
+.msg{max-width:85%;padding:12px 14px;border-radius:16px;margin:10px 0;line-height:1.6;font-size:15px;white-space:pre-wrap}
+.user{background:#7873f5;margin-left:auto}
+.ai{background:white;color:#222}
+.input-box{max-width:750px;width:92%;margin:10px auto 18px;display:flex;gap:8px}
+input{flex:1;padding:15px;border-radius:25px;border:none;outline:none}
+button.send{background:linear-gradient(90deg,#ff6ec4,#7873f5);color:white;border:none;padding:0 20px;border-radius:25px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<div class="avatar">👧🏻</div>
+<div class="logo">AENA AI</div>
+<div class="sub">Powered by Gemini • ChatGPT Wangu • Sat Sri Akal 🙏</div>
+</header>
+<div class="chat" id="chat"><div class="msg ai">Sat Sri Akal! 🙏 Main AENA haan, hun main ChatGPT wangu kujh vi jawab de sakdi haan. Kujh vi pucho - padhai, coding, business, kahani, sab kuch!</div></div>
+<div class="input-box">
+<input id="inp" placeholder="AENA nu kujh vi pucho..." onkeydown="if(event.key==='Enter')send()">
+<button class="send" onclick="send()">➤</button>
+</div>
 <script>
-function send(){let q=document.getElementById('inp').value;if(!q)return;document.getElementById('chat').innerHTML+="<p><b>Tusi:</b> "+q+"</p><p><b>AENA:</b> Samajh gayi! Tusi keha "+q+"</p>";document.getElementById('inp').value="";}
+const API_KEY = "AQ.Ab8RN6JrKghXlBy_VpXH2-dKIcAz6_tudz4OGTeYHDPZc6WRrA";
+let chat=document.getElementById('chat');
+let inp=document.getElementById('inp');
+function add(t,who){let d=document.createElement('div');d.className='msg '+who;d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function send(){
+  let q=inp.value.trim(); if(!q) return;
+  if(API_KEY==="PASTE_TUHADI_KEY_ETHE"){alert("Pehla apni Gemini API Key pao! Code ch PASTE_TUHADI_KEY_ETHE wali jagah te.");return;}
+  add(q,'user'); inp.value='';
+  let tip=add('AENA soch rahi hai...','ai');
+  try{
+    let res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+API_KEY,{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({contents:[{parts:[{text:"Tusi AENA ho, ek friendly Punjabi-English AI assistant. User da sawal: "+q}]}]})
+    });
+    let data=await res.json();
+    tip.remove();
+    if(data.candidates && data.candidates[0]){add(data.candidates[0].content.parts[0].text,'ai')}
+    else{add("Error aa gaya veer. Key check karo ya thodi der baad try karo. "+JSON.stringify(data).substring(0,200),'ai')}
+  }catch(e){tip.remove();add("Internet / Key ch problem hai veer. "+e,'ai')}
+}
 </script>
 </body>
 </html>
