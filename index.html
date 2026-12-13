@@ -1,30 +1,24 @@
 <!DOCTYPE html>
 <html>
 <head><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AENA Voice Test</title>
-<style>body{background:#1a1a2e;color:white;font-family:sans-serif;text-align:center;padding:40px}button{background:#ff6ec4;color:white;border:none;padding:20px 30px;border-radius:30px;font-size:20px;font-weight:bold}</style>
+<title>AENA Voice - Audio Wala</title>
+<style>body{background:#1a1a2e;color:white;font-family:sans-serif;text-align:center;padding:40px}button{background:#ff6ec4;color:white;border:none;padding:20px 30px;border-radius:30px;font-size:20px;font-weight:bold;margin:10px}</style>
 </head>
 <body>
 <h1>👧🏻 AENA Voice Test</h1>
-<p>Thalle wala button dab ke dekh, awaz auni chahidi hai</p>
+<p>1. Pehla Beep dab - je beep vajji ta speaker sahi hai</p>
+<button onclick="document.getElementById('beep').play()">🔔 BEEP TEST</button>
 <br>
-<button onclick="bolo()">▶️ BOLO AENA</button>
-<br><br>
+<p>2. Fir AENA dab - hun audio file wali awaz aavegi</p>
+<button onclick="document.getElementById('aena').play()">▶️ BOLO AENA</button>
+
+<audio id="beep" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+<audio id="aena" src="https://translate.google.com/translate_tts?ie=UTF-8&q=Sat%20Sri%20Akal%20Veer!%20Main%20AENA%20haan.%20Hun%20meri%20awaz%20aa%20rahi%20hai&tl=en&client=tw-ob"></audio>
+
 <p id="msg"></p>
 <script>
-function bolo(){
-  document.getElementById('msg').innerText = "Bol rahi haan... suno...";
-  try{
-    window.speechSynthesis.cancel();
-    let u = new SpeechSynthesisUtterance("Sat Sri Akal Veer! Main AENA haan. Hun meri awaz aa rahi hai na?");
-    u.lang = "en-IN";
-    u.rate = 1;
-    u.pitch = 1.1;
-    window.speechSynthesis.speak(u);
-  }catch(e){
-    alert("Error: " + e);
-  }
-}
+document.getElementById('aena').onplay = ()=>{document.getElementById('msg').innerText="Bol rahi hai... 🔊"};
+document.getElementById('aena').onerror = ()=>{document.getElementById('msg').innerText="Audio load nahi hoya, internet check karo"};
 </script>
 </body>
 </html>
