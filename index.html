@@ -1,18 +1,30 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AENA AI</title>
-<style>body{background:#1a1a2e;color:white;font-family:sans-serif;padding:15px}h1{text-align:center} #chat{background:rgba(255,255,255,.1);height:55vh;overflow:auto;padding:12px;border-radius:15px} .u{background:#7873f5;padding:10px;border-radius:12px;margin:8px 0;margin-left:20%} .a{background:white;color:black;padding:10px;border-radius:12px;margin:8px 0;margin-right:20%} .box{display:flex;gap:8px;margin-top:10px} input{flex:1;padding:13px;border-radius:20px;border:none} button{padding:13px 18px;border-radius:20px;border:none;background:#ff6ec4;color:white;font-weight:bold} .chip{background:#333;color:white;padding:8px 12px;border-radius:20px;border:1px solid #555;margin:4px}</style>
-</head><body>
-<h1>✨ AENA AI 👧🏻</h1>
-<div id="chat"><div class="a">Sat Sri Akal! 🙏 Main AENA haan. Pucho ki help chahidi hai?</div></div>
-<div><button class="chip" onclick="sendChip('Tusi kaun ho?')">Tusi kaun ho?</button>
-<button class="chip" onclick="sendChip('Ek joke sunao')">😂 Joke</button>
-<button class="chip" onclick="sendChip('Motivation deo')">🔥 Motivation</button></div>
-<div class="box"><input id="inp" placeholder="Kujh pucho..."><button onclick="send()">Send</button></div>
+<html>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AENA Voice Test</title>
+<style>body{background:#1a1a2e;color:white;font-family:sans-serif;text-align:center;padding:40px}button{background:#ff6ec4;color:white;border:none;padding:20px 30px;border-radius:30px;font-size:20px;font-weight:bold}</style>
+</head>
+<body>
+<h1>👧🏻 AENA Voice Test</h1>
+<p>Thalle wala button dab ke dekh, awaz auni chahidi hai</p>
+<br>
+<button onclick="bolo()">▶️ BOLO AENA</button>
+<br><br>
+<p id="msg"></p>
 <script>
-function add(t,c){let d=document.createElement('div');d.className=c;d.innerHTML=t;document.getElementById('chat').appendChild(d);document.getElementById('chat').scrollTop=99999}
-function sendChip(t){document.getElementById('inp').value=t;send()}
-function send(){let i=document.getElementById('inp');let q=i.value.trim();if(!q)return;add(q,'u');i.value='';setTimeout(()=>{add(getReply(q),'a')},500)}
-function getReply(q){q=q.toLowerCase();if(q.includes('kaun')||q.includes('who'))return "Main AENA haan! Veer Singh ne mainu banaya hai. 😊";if(q.includes('joke'))return "😂 Santa: Network kyu nahi aa reha? Banta: Airplane mode te hai! Santa: Ta hi kahan jahaj udd kyu nahi reha!";if(q.includes('motivat'))return "🔥 Mehnat chad de, kismat aape badal jayegi. Roz 1% better bano!";if(q.includes('hi')||q.includes('hello')||q.includes('sat'))return "Sat Sri Akal Veer! 🙏 Ki haal hai?";return "Samajh gayi! Tusi keha: "+q+"<br>Mainu hor pucho - Joke, Motivation, Tusi kaun ho?"}
-document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-</script></body></html>
+function bolo(){
+  document.getElementById('msg').innerText = "Bol rahi haan... suno...";
+  try{
+    window.speechSynthesis.cancel();
+    let u = new SpeechSynthesisUtterance("Sat Sri Akal Veer! Main AENA haan. Hun meri awaz aa rahi hai na?");
+    u.lang = "en-IN";
+    u.rate = 1;
+    u.pitch = 1.1;
+    window.speechSynthesis.speak(u);
+  }catch(e){
+    alert("Error: " + e);
+  }
+}
+</script>
+</body>
+</html>
