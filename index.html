@@ -1,3 +1,34 @@
-if(q.includes('mera naam')) return "Tuhada naam Veer Singh hai, mere best friend!";
-if(q.includes('bhook')) return "Chalo kujh kha lo, maggi bana lo! 😋";
-if(q.includes('school')) return "School da kaam roz time te karo, top karoge!";
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AENA AI</title>
+<style>body{background:#1a1a2e;color:white;font-family:sans-serif;text-align:center;padding:20px} .chat{background:rgba(255,255,255,.1);height:50vh;overflow:auto;padding:12px;border-radius:15px;text-align:left} .u{background:#7873f5;padding:10px;border-radius:12px;margin:8px 0;margin-left:20%} .a{background:white;color:black;padding:10px;border-radius:12px;margin:8px 0;margin-right:20%} .box{display:flex;gap:8px;margin-top:10px} input{flex:1;padding:13px;border-radius:20px;border:none} button{padding:13px 16px;border-radius:20px;border:none;background:#ff6ec4;color:white;font-weight:bold} .chip{background:#333;color:white;padding:8px 12px;border-radius:20px;border:1px solid #555;margin:4px}</style>
+</head>
+<body>
+<h1>👧🏻 AENA AI</h1>
+<p>Sat Sri Akal! 🙏</p>
+<div class="chat" id="chat"><div class="a">Sat Sri Akal Veer! Main AENA haan. Voice ON hai, main bol ke jawab devangi.</div></div>
+<div><button class="chip" onclick="sendChip('Ek joke sunao')">😂 Joke</button><button class="chip" onclick="sendChip('Motivation deo')">🔥 Motivation</button></div>
+<div class="box"><input id="inp" placeholder="Kujh pucho..."><button onclick="send()">Send</button></div>
+<p style="font-size:12px;opacity:.6" id="status">Voice loading...</p>
+<script>
+let voices=[];
+function loadVoices(){voices=window.speechSynthesis.getVoices();let g=voices.find(v=>v.name.includes('Google')&&v.lang.includes('en'));document.getElementById('status').innerText="Voices ready: "+voices.length+" | Google Voice: "+(g?g.name:"Not found - Settings ch Google TTS ON karo");}
+window.speechSynthesis.onvoiceschanged=loadVoices;loadVoices();
+function speak(t){
+  window.speechSynthesis.cancel();
+  let clean=t.replace(/<[^>]*>/g,'');
+  let u=new SpeechSynthesisUtterance(clean);
+  let g=voices.find(v=>v.name.includes('Google')&&v.lang.includes('en'))||voices.find(v=>v.lang.includes('en'));
+  if(g) u.voice=g;
+  u.lang='en-IN';u.rate=1;u.pitch=1.1;
+  window.speechSynthesis.speak(u);
+}
+function add(t,c){let d=document.createElement('div');d.className=c;d.innerHTML=t;document.getElementById('chat').appendChild(d);document.getElementById('chat').scrollTop=99999}
+function sendChip(t){document.getElementById('inp').value=t;send()}
+function send(){let i=document.getElementById('inp');let q=i.value.trim();if(!q)return;add(q,'u');i.value='';setTimeout(()=>{let ans=getReply(q);add(ans,'a');speak(ans)},400)}
+function getReply(q){q=q.toLowerCase();if(q.includes('joke'))return "Santa ne keha mobile ch network kyu nahi aa reha? Banta ne keha airplane mode te hai!";if(q.includes('motivat'))return "Yaad rakh veer, Mehnat chad de, kismat aape badal jayegi!";return "Samajh gayi! Tusi keha "+q+". Hor pucho - Joke ya Motivation";}
+document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+</script>
+</body>
+</html>
